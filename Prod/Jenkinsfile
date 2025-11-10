@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git url: 'https://github.com/example/prod-repo.git', branch: 'main'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to production server...'
+                sh '''
+                    # Example deployment step
+                    scp -i /path/to/key.pem target/*.war ubuntu@<prod-server>:/opt/tomcat/webapps/
+                '''
+            }
+        }
+    }
+    post {
+        success {
+            echo 'Deployment completed successfully.'
+        }
+    }
+}

@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git url: 'https://github.com/example/dev-repo.git', branch: 'main'
+            }
+        }
+        stage('Build') {
+            steps {
+                echo 'Building project for DEV...'
+                sh 'mvn clean package'
+            }
+        }
+    }
+    post {
+        success {
+            echo 'DEV Build completed successfully.'
+        }
+    }
+}
